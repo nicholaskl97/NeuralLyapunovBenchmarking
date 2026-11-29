@@ -6,6 +6,7 @@ using StableRNGs: StableRNG
 import Random
 
 N_seeds = 10
+experiment_name = "lyapunov-net_variants"
 
 for seed in 1:N_seeds
     Random.seed!(seed)
@@ -42,7 +43,6 @@ for seed in 1:N_seeds
     end
 
     #################################### Run the benchmarks ####################################
-    experiment_name = "lyapunov-net_variants"
     for (trial_name, setup, strategy) in variants
         chain, ps, st, structure, minimization_condition = setup(
             dim_hidden,
