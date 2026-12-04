@@ -34,7 +34,7 @@ for seed in 1:N_seeds
     hidden_layers = 10
     dim_out = 16
     control_dim = 0
-    Ns = 6:15
+    Ns = 2:15
     variants = mapreduce(vcat, Ns) do N
         strategy = QuasiRandomTraining(2^N)
         return [
