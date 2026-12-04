@@ -54,6 +54,22 @@ for seed in 1:N_seeds
 
     #################################### Run the benchmarks ####################################
     for (trial_name, setup, strategy) in variants
+        # Check if results already exist
+        results_zip = joinpath(
+            get(ENV, "PROJDIR", "."),
+            experiment_name,
+            "results",
+            string(getname(dynamics)),
+            "$trial_name.zip"
+        )
+        if isfile(results_zip)
+            @info "Results from this trial already exist; skipping." trial_name
+            continue
+        else
+            @info "Beginning trial $trial_name"
+        end
+
+        # Set up the trial
         chain, ps, st, structure, minimization_condition = setup(
             dim_hidden,
             hidden_layers,
@@ -64,6 +80,7 @@ for seed in 1:N_seeds
             rng
         );
 
+        # Run the benchmark and save results
         run_benchmark(
             dynamics,
             bounds,
